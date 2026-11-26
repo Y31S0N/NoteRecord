@@ -1,0 +1,21 @@
+#Dependencias
+node_modules/
+
+#Secretos
+.env
+.env.*
+!.env.example
+client_secret_*.json
+credentials*.json
+
+#Archivos de compilación
+dist/
+build/
+
+#Audios ejemplo
+*.wav
+*.mp3
+
+#Sistema
+.DS_Store
+Thumbs.db
