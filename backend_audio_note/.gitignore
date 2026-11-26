@@ -1,0 +1,22 @@
+# Node
+node_modules
+dist/
+build/
+
+# Keep environment variables out of version control
+
+# Env
+.env
+.env.*
+*.log
+
+#DB
+*.sqlite
+*.db
+
+# Uploads
+uploads/
+
+# Prisma
+/src/generated/prisma
+/generated/prisma

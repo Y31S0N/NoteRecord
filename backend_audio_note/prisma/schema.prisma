@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Usuario {
+  id         Int      @id @default(autoincrement())
+  email      String   @unique
+  name       String?
+  image      String?
+  created_at DateTime @default(now())
+
+  audios Audio[]
+}
+
+model Audio {
+  id         String   @id @default(cuid())
+  usuario_id Int
+  titulo     String?
+  duracion   Int
+  audio_url  String
+  creado     DateTime @default(now())
+
+  usuario Usuario @relation(fields: [usuario_id], references: [id])
+  apuntes Apunte[]
+}
+
+model Apunte {
+  id                String   @id @default(cuid())
+  audio_id          String
+  timestamp_seconds Float
+  titulo            String?
+  contenido         String?
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  audio  Audio   @relation(fields: [audio_id], references: [id])
+  canvas Canvas[]
+}
+
+model Canvas {
+  id          String   @id @default(cuid())
+  apunte_id   String
+  canvas_json Json
+  width       Int
+  height      Int
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  apunte   Apunte      @relation(fields: [apunte_id], references: [id])
+  imagenes CanvasImg[]
+}
+
+model CanvasImg {
+  id         String   @id @default(cuid())
+  canvas_id  String
+  image_url  String
+  created_at DateTime @default(now())
+
+  canvas Canvas @relation(fields: [canvas_id], references: [id])
+}
